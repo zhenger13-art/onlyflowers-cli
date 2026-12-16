@@ -168,4 +168,7 @@ it('redacts tokens, bearer headers, mobile numbers and street addresses from err
     expect(message.includes(sensitive)).toBe(false)
   }
   expect(redact('Check the delivery address and store options.')).toBe('Check the delivery address and store options.')
+  expect(redact('SKU_REQUIRED: Choose a skuId for 2ok9nva0i7yul: yz_sku_36679716, yz_sku_14840248689, yz_sku_14800333313')).toBe(
+    'SKU_REQUIRED: Choose a skuId for 2ok9nva0i7yul: yz_sku_36679716, yz_sku_14840248689, yz_sku_14800333313',
+  )
 })
