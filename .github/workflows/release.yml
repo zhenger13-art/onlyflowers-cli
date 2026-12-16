@@ -1,0 +1,68 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Match tag and declare public source
+        run: |
+          test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+          npm pkg set repository.type=git repository.url="git+https://github.com/$GITHUB_REPOSITORY.git"
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: npm run verify:boundary
+      - name: Pack and checksum
+        run: |
+          npm pack --ignore-scripts
+          sha256sum onlyflowers-cli-*.tgz > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package
+          path: |
+            onlyflowers-cli-*.tgz
+            SHA256SUMS
+          if-no-files-found: error
+  release:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: package
+      - run: |
+          sha256sum -c SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes onlyflowers-cli-*.tgz SHA256SUMS
+        env:
+          GH_TOKEN: ${{ github.token }}
+  publish:
+    needs: release
+    if: vars.PUBLISH_NPM == 'true'
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: package
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          sha256sum -c SHA256SUMS
+          npm publish onlyflowers-cli-*.tgz --ignore-scripts --access public --provenance

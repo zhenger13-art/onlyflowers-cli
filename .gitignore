@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+*.tgz
+SHA256SUMS
+.env*
+credentials*.json
+*.log
+.DS_Store

@@ -1,0 +1,44 @@
+{
+  "name": "onlyflowers-cli",
+  "version": "1.0.0",
+  "description": "Official command-line interface for OnlyFlowers (只和花) flower ordering, dual-channel QR payment, and store fulfillment tracking.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhenger13-art/onlyflowers-cli.git"
+  },
+  "homepage": "https://github.com/zhenger13-art/onlyflowers-cli#readme",
+  "bugs": {
+    "url": "https://github.com/zhenger13-art/onlyflowers-cli/issues"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "onlyflowers": "./bin/onlyflowers.js"
+  },
+  "files": [
+    "bin/",
+    "dist/",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "verify:boundary": "node scripts/verify-public-boundary.mjs",
+    "prepublishOnly": "npm run build && npm test && npm run verify:boundary"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/qrcode": "^1.5.5",
+    "jsqr": "^1.4.0",
+    "typescript": "^5.7.3",
+    "vitest": "^3.2.4"
+  }
+}
