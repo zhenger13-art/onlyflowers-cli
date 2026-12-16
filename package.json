@@ -1,6 +1,6 @@
 {
   "name": "onlyflowers-cli",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Official command-line interface for OnlyFlowers (只和花) flower ordering, dual-channel QR payment, and store fulfillment tracking.",
   "type": "module",
   "license": "MIT",

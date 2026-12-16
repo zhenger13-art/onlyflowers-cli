@@ -54,7 +54,7 @@ beforeEach(async () => {
     })
     const reply = routes.get(route)?.() ?? failure(404, 'UNEXPECTED_ROUTE')
     res.writeHead(reply.status, {
-      'content-type': 'application/json', 'x-cli-schema-version': schemaVersion, 'x-cli-min-version': '1.0.1',
+      'content-type': 'application/json', 'x-cli-schema-version': schemaVersion, 'x-cli-min-version': '99.0.0',
     })
     res.end(JSON.stringify(reply.body))
   })
