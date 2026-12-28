@@ -2,6 +2,21 @@
 
 Find flowers, preview the price, place a confirmed order, and follow its delivery from a terminal. Requires Node.js 20 or later.
 
+## 只和花官方 CLI 使用指南
+
+`onlyflowers-cli` 是 [OnlyFlowers 只和花](https://onlyflowers.com.cn/brand/) 的官方命令行工具。安装后可用 `onlyflowers` 命令查询北京各店的花材、价格和可选时段。需要 Node.js 20 或更高版本。
+
+[中文安装与使用指南](https://onlyflowers.com.cn/brand/cli/) · [北京门店与营业时间](https://onlyflowers.com.cn/stores/) · [花礼与价格示例](https://onlyflowers.com.cn/brand/products/)
+
+安装后可先试这两条只读命令，无需登录。第二条以旧宫店（`001`）为例，店号请保留前导零。
+
+```sh
+onlyflowers --json --non-interactive stores
+onlyflowers --json --non-interactive catalog --store 001 --query 玫瑰 --limit 5
+```
+
+实际价格和时段以所选门店当次查询为准。到店取花前请核对门店地址和营业时间。创建订单与付款需要分别确认。
+
 ## Quickstart for humans
 
 From a source checkout, run `npm ci` and `npm run build`. Use `node bin/onlyflowers.js` in place of `onlyflowers`, or install the built package with `npm install -g .`.
